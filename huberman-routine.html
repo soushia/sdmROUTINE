@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HUB PROTOCOL — Your Daily System</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0a;
+  --bg2: #111111;
+  --bg3: #1a1a1a;
+  --bg4: #222222;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.15);
+  --text: #f0f0f0;
+  --text2: #888;
+  --text3: #555;
+  --accent: #00ff87;
+  --accent2: #00cc6a;
+  --accent-dim: rgba(0,255,135,0.1);
+  --accent-dim2: rgba(0,255,135,0.05);
+  --blue: #4a9eff;
+  --blue-dim: rgba(74,158,255,0.1);
+  --amber: #ffb340;
+  --amber-dim: rgba(255,179,64,0.1);
+  --red: #ff4a4a;
+  --red-dim: rgba(255,74,74,0.1);
+  --purple: #b36bff;
+  --purple-dim: rgba(179,107,255,0.1);
+  --teal: #00d4aa;
+  --teal-dim: rgba(0,212,170,0.1);
+  --pink: #ff6b9d;
+  --pink-dim: rgba(255,107,157,0.1);
+  --coral: #ff7043;
+  --coral-dim: rgba(255,112,67,0.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(10,10,10,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: var(--accent);
+}
+.nav-logo span { color: var(--text2); }
+.nav-links {
+  display: flex; gap: 0; align-items: center;
+  list-style: none;
+}
+.nav-links a {
+  display: block;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text2);
+  text-decoration: none;
+  border-radius: 4px;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-links a:hover { color: var(--accent); background: var(--accent-dim); }
+.nav-live {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--text2);
+}
+.live-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+/* HERO */
+.hero {
+  padding-top: 56px;
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; overflow: hidden;
+  padding-left: 3rem; padding-right: 3rem;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: block; width: 30px; height: 1px;
+  background: var(--accent);
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(60px, 8vw, 110px);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  color: var(--text);
+  margin-bottom: 1.5rem;
+}
+.hero-title .accent { color: var(--accent); }
+.hero-subtitle {
+  font-size: 16px;
+  color: var(--text2);
+  max-width: 480px;
+  margin-bottom: 2.5rem;
+  line-height: 1.7;
+}
+.hero-ctas {
+  display: flex; gap: 12px; flex-wrap: wrap;
+}
+.btn-primary {
+  padding: 12px 28px;
+  background: var(--accent);
+  color: #000;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: none; border-radius: 4px;
+  cursor: pointer; text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); }
+.btn-secondary {
+  padding: 12px 28px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--border2); border-radius: 4px;
+  cursor: pointer; text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+  display: inline-block;
+}
+.btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+/* PROFILE CARD */
+.profile-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.profile-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--blue));
+}
+.profile-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: var(--accent-dim);
+  border: 2px solid var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.profile-name {
+  font-size: 18px; font-weight: 500; margin-bottom: 2px;
+}
+.profile-sub {
+  font-size: 11px; color: var(--text2); font-family: 'DM Mono', monospace;
+  letter-spacing: 0.05em; margin-bottom: 1.25rem;
+}
+.profile-stats {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+}
+.pstat {
+  background: var(--bg3);
+  border-radius: 8px; padding: 10px 12px;
+}
+.pstat-val {
+  font-size: 18px; font-weight: 500; color: var(--text);
+  font-family: 'Bebas Neue', sans-serif; letter-spacing: 1px;
+}
+.pstat-label {
+  font-size: 10px; color: var(--text2);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-top: 1px;
+}
+.pstat-badge {
+  display: inline-block; font-size: 9px; font-weight: 500;
+  padding: 1px 5px; border-radius: 3px; margin-top: 3px;
+}
+.pb-green { background: rgba(0,255,135,0.15); color: var(--accent); }
+.pb-blue { background: var(--blue-dim); color: var(--blue); }
+.pb-amber { background: var(--amber-dim); color: var(--amber); }
+.pb-red { background: var(--red-dim); color: var(--red); }
+
+/* SECTION COMMON */
+section {
+  padding: 5rem 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-header {
+  margin-bottom: 3rem;
+}
+.section-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px; letter-spacing: 0.2em;
+  color: var(--accent); text-transform: uppercase;
+  margin-bottom: 0.75rem;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-eyebrow::before {
+  content: ''; display: block; width: 20px; height: 1px;
+  background: var(--accent);
+}
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(36px, 5vw, 56px);
+  letter-spacing: 2px; color: var(--text);
+  line-height: 1;
+}
+.section-sub {
+  font-size: 14px; color: var(--text2); margin-top: 0.75rem;
+  max-width: 500px;
+}
+
+/* DAILY TIMELINE */
+#schedule { padding-top: 3rem; }
+.day-nav {
+  display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 2rem;
+}
+.day-btn {
+  padding: 8px 18px;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 6px; color: var(--text2);
+  font-size: 11px; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.day-btn:hover { border-color: var(--border2); color: var(--text); }
+.day-btn.active {
+  background: var(--accent-dim); border-color: var(--accent);
+  color: var(--accent);
+}
+.timeline { display: none; }
+.timeline.active { display: block; }
+.tl-item {
+  display: grid; grid-template-columns: 90px 24px 1fr;
+  gap: 0 16px; margin-bottom: 0; position: relative;
+}
+.tl-time {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px; color: var(--text3);
+  padding-top: 18px; text-align: right;
+}
+.tl-line {
+  display: flex; flex-direction: column; align-items: center;
+}
+.tl-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  border: 2px solid var(--border2);
+  background: var(--bg); margin-top: 20px;
+  flex-shrink: 0; position: relative; z-index: 1;
+  transition: border-color 0.2s, background 0.2s;
+}
+.tl-item:hover .tl-dot {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.tl-connector {
+  width: 1px; flex: 1;
+  background: var(--border); min-height: 20px;
+}
+.tl-content {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px 16px;
+  margin-bottom: 8px;
+  transition: border-color 0.2s, transform 0.2s;
+  border-left: 3px solid transparent;
+}
+.tl-content:hover {
+  border-color: var(--border2);
+  transform: translateX(3px);
+}
+.tl-content.c-blue { border-left-color: var(--blue); }
+.tl-content.c-green { border-left-color: var(--accent); }
+.tl-content.c-amber { border-left-color: var(--amber); }
+.tl-content.c-purple { border-left-color: var(--purple); }
+.tl-content.c-teal { border-left-color: var(--teal); }
+.tl-content.c-coral { border-left-color: var(--coral); }
+.tl-content.c-pink { border-left-color: var(--pink); }
+.tl-content.c-red { border-left-color: var(--red); }
+.tl-content.c-gray { border-left-color: var(--text3); }
+.tl-title {
+  font-size: 14px; font-weight: 500; color: var(--text);
+  margin-bottom: 4px;
+}
+.tl-detail {
+  font-size: 12px; color: var(--text2); line-height: 1.6;
+}
+.tag {
+  display: inline-block; font-size: 9px; font-weight: 500;
+  padding: 2px 7px; border-radius: 3px; margin-right: 4px; margin-bottom: 3px;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+}
+.tg-green { background: rgba(0,255,135,0.12); color: var(--accent); }
+.tg-blue { background: var(--blue-dim); color: var(--blue); }
+.tg-amber { background: var(--amber-dim); color: var(--amber); }
+.tg-purple { background: var(--purple-dim); color: var(--purple); }
+.tg-teal { background: var(--teal-dim); color: var(--teal); }
+.tg-red { background: var(--red-dim); color: var(--red); }
+.tg-pink { background: var(--pink-dim); color: var(--pink); }
+.tg-coral { background: var(--coral-dim); color: var(--coral); }
+.tg-gray { background: rgba(255,255,255,0.05); color: var(--text2); }
+
+/* BODY METRICS */
+.metrics-section { background: var(--bg); }
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px; margin-bottom: 2rem;
+}
+.metric-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.25rem;
+  position: relative; overflow: hidden;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.metric-card:hover {
+  border-color: var(--border2); transform: translateY(-2px);
+}
+.metric-card::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 2px;
+}
+.mc-green::after { background: var(--accent); }
+.mc-blue::after { background: var(--blue); }
+.mc-amber::after { background: var(--amber); }
+.mc-purple::after { background: var(--purple); }
+.mc-teal::after { background: var(--teal); }
+.mc-red::after { background: var(--red); }
+.mc-pink::after { background: var(--pink); }
+.metric-eyebrow {
+  font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+  font-family: 'DM Mono', monospace; color: var(--text3); margin-bottom: 6px;
+}
+.metric-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 38px; letter-spacing: 1px; line-height: 1;
+  margin-bottom: 2px;
+}
+.metric-unit { font-size: 14px; font-weight: 300; color: var(--text2); margin-left: 4px; }
+.metric-label { font-size: 12px; color: var(--text2); }
+.metric-status {
+  display: inline-block; font-size: 9px; font-weight: 500;
+  padding: 2px 7px; border-radius: 3px; margin-top: 6px;
+  font-family: 'DM Mono', monospace;
+}
+
+/* PROGRESS CHART */
+.progress-chart {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 2rem;
+  margin-bottom: 2rem;
+}
+.chart-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px; letter-spacing: 2px;
+  color: var(--text); margin-bottom: 0.5rem;
+}
+.chart-sub { font-size: 12px; color: var(--text2); margin-bottom: 1.5rem; }
+.chart-legend {
+  display: flex; gap: 16px; margin-bottom: 1.5rem; flex-wrap: wrap;
+}
+.legend-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; color: var(--text2); font-family: 'DM Mono', monospace;
+}
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+.chart-area { position: relative; height: 200px; margin-bottom: 1rem; }
+.chart-svg { width: 100%; height: 100%; overflow: visible; }
+.chart-dates {
+  display: flex; justify-content: space-between;
+  font-size: 10px; color: var(--text3); font-family: 'DM Mono', monospace;
+}
+
+/* SUPPLEMENTS */
+.supps-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.supp-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.25rem;
+  transition: border-color 0.2s;
+}
+.supp-card:hover { border-color: var(--border2); }
+.supp-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; margin-bottom: 10px;
+  font-weight: 500;
+}
+.supp-name { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+.supp-brand { font-size: 11px; color: var(--text2); margin-bottom: 8px; font-family: 'DM Mono', monospace; }
+.supp-dose {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 1px; margin-bottom: 2px;
+}
+.supp-timing { font-size: 11px; color: var(--text2); }
+.supp-verdict {
+  display: inline-block; font-size: 9px; font-weight: 500;
+  padding: 2px 7px; border-radius: 3px; margin-top: 8px;
+  font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+/* WORKOUT */
+.workout-week {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 8px; margin-bottom: 2rem;
+}
+.workout-day {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 8px; text-align: center;
+  transition: border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+.workout-day:hover { border-color: var(--border2); transform: translateY(-2px); }
+.workout-day.gym-day { border-color: rgba(0,255,135,0.3); }
+.workout-day.cardio-day { border-color: rgba(74,158,255,0.3); }
+.workout-day.rest-day { opacity: 0.6; }
+.wd-name {
+  font-size: 10px; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text2); margin-bottom: 6px;
+  font-family: 'DM Mono', monospace;
+}
+.wd-focus { font-size: 11px; font-weight: 500; color: var(--text); margin-bottom: 4px; line-height: 1.3; }
+.wd-type { font-size: 9px; color: var(--text3); }
+
+.workout-detail {
+  display: none;
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 2rem;
+}
+.workout-detail.active { display: block; }
+.wd-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px; letter-spacing: 2px; margin-bottom: 0.5rem;
+}
+.wd-sub { font-size: 13px; color: var(--text2); margin-bottom: 1.5rem; }
+.exercise-list { display: flex; flex-direction: column; gap: 8px; }
+.exercise-item {
+  display: grid; grid-template-columns: 1fr auto auto;
+  gap: 12px; align-items: center;
+  background: var(--bg3); border-radius: 8px;
+  padding: 12px 16px;
+}
+.ex-name { font-size: 13px; font-weight: 500; }
+.ex-note { font-size: 11px; color: var(--text2); margin-top: 2px; }
+.ex-sets {
+  font-family: 'DM Mono', monospace; font-size: 12px;
+  color: var(--accent); text-align: center;
+}
+.ex-reps {
+  font-family: 'DM Mono', monospace; font-size: 12px;
+  color: var(--text2); text-align: center; white-space: nowrap;
+}
+
+/* NUTRITION */
+.nutrition-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+.nutri-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem;
+}
+.nutri-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px; letter-spacing: 2px; margin-bottom: 1rem;
+}
+.nutri-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.nutri-row:last-child { border-bottom: none; }
+.nutri-key { color: var(--text2); }
+.nutri-val { font-weight: 500; font-family: 'DM Mono', monospace; font-size: 12px; }
+
+/* MACRO BAR */
+.macro-bar-wrap { margin: 1.5rem 0; }
+.macro-bar-labels {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--text2); margin-bottom: 6px;
+  font-family: 'DM Mono', monospace;
+}
+.macro-bar {
+  height: 12px; border-radius: 6px; overflow: hidden;
+  background: var(--bg3); display: flex;
+}
+.mb-protein { background: var(--accent); }
+.mb-carbs { background: var(--blue); }
+.mb-fat { background: var(--amber); }
+
+/* INBODY SEGMENTAL */
+.body-diagram {
+  display: grid; grid-template-columns: 1fr 180px 1fr;
+  gap: 12px; align-items: center;
+}
+.seg-side { display: flex; flex-direction: column; gap: 8px; }
+.seg-item-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 12px;
+  transition: border-color 0.2s;
+}
+.seg-item-card:hover { border-color: var(--border2); }
+.seg-item-name { font-size: 10px; color: var(--text2); text-transform: uppercase; letter-spacing: 0.06em; font-family: 'DM Mono', monospace; }
+.seg-item-val { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 1px; margin: 2px 0; }
+.seg-item-status { font-size: 9px; font-family: 'DM Mono', monospace; }
+.body-center {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.body-torso {
+  background: var(--bg2); border: 1px solid var(--accent);
+  border-radius: 12px; padding: 16px 20px; text-align: center; width: 100%;
+}
+.body-torso-val { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 1px; color: var(--accent); }
+.body-torso-label { font-size: 10px; color: var(--text2); }
+
+/* GOALS */
+.goals-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+}
+.goal-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.5rem;
+  position: relative; overflow: hidden;
+}
+.goal-label { font-size: 11px; color: var(--text2); margin-bottom: 8px; font-family: 'DM Mono', monospace; text-transform: uppercase; letter-spacing: 0.08em; }
+.goal-current { font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 1px; color: var(--text2); }
+.goal-arrow { font-size: 20px; color: var(--text3); margin: 4px 0; }
+.goal-target { font-family: 'Bebas Neue', sans-serif; font-size: 36px; letter-spacing: 1px; color: var(--accent); }
+.goal-unit { font-size: 13px; color: var(--text2); }
+.goal-timeline { font-size: 11px; color: var(--text3); margin-top: 6px; font-family: 'DM Mono', monospace; }
+.goal-progress-bar {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+  background: var(--bg3);
+}
+.goal-progress-fill { height: 3px; background: var(--accent); border-radius: 0 2px 2px 0; }
+
+/* GAPS & FIXES */
+.gaps-list { display: flex; flex-direction: column; gap: 10px; }
+.gap-item {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1.25rem;
+  display: grid; grid-template-columns: 32px 1fr auto;
+  gap: 16px; align-items: start;
+  transition: border-color 0.2s;
+}
+.gap-item:hover { border-color: var(--border2); }
+.gap-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif; font-size: 16px;
+  flex-shrink: 0;
+}
+.gn-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(255,74,74,0.3); }
+.gn-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(255,179,64,0.3); }
+.gn-blue { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(74,158,255,0.3); }
+.gn-green { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(0,255,135,0.3); }
+.gap-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.gap-body { font-size: 12px; color: var(--text2); line-height: 1.6; }
+.gap-fix {
+  display: inline-block; font-size: 9px; font-weight: 500;
+  padding: 4px 10px; border-radius: 4px; margin-top: 8px;
+  font-family: 'DM Mono', monospace; letter-spacing: 0.05em;
+  cursor: pointer; white-space: nowrap;
+}
+.gap-priority {
+  font-size: 9px; font-family: 'DM Mono', monospace;
+  padding: 4px 8px; border-radius: 4px; white-space: nowrap;
+  height: fit-content; margin-top: 4px;
+}
+
+/* TIMER */
+.timer-section {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 2rem; margin-bottom: 2rem;
+}
+.timer-display {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 80px; letter-spacing: 4px;
+  color: var(--accent); text-align: center;
+  line-height: 1; margin-bottom: 0.5rem;
+}
+.timer-label { text-align: center; font-size: 12px; color: var(--text2); margin-bottom: 1.5rem; font-family: 'DM Mono', monospace; letter-spacing: 0.1em; }
+.timer-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.timer-btn {
+  padding: 10px 20px; border-radius: 6px; border: 1px solid var(--border2);
+  background: transparent; color: var(--text); font-size: 11px;
+  font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+}
+.timer-btn:hover { background: var(--bg3); border-color: var(--accent); color: var(--accent); }
+.timer-btn.active-timer { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
+.timer-presets { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 10px; }
+.preset-btn {
+  padding: 6px 14px; border-radius: 20px;
+  background: var(--bg3); border: 1px solid var(--border);
+  color: var(--text2); font-size: 11px; cursor: pointer;
+  transition: all 0.2s; font-family: 'DM Mono', monospace;
+}
+.preset-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+/* CHECKLIST */
+.checklist-day {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 1.5rem;
+}
+.checklist-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1.25rem;
+}
+.checklist-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px; letter-spacing: 2px;
+}
+.checklist-progress {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px; color: var(--accent);
+}
+.check-list { display: flex; flex-direction: column; gap: 6px; }
+.check-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 8px;
+  background: var(--bg3); cursor: pointer;
+  transition: background 0.2s; user-select: none;
+}
+.check-item:hover { background: var(--bg4); }
+.check-item.done { opacity: 0.5; }
+.check-box {
+  width: 18px; height: 18px; border-radius: 4px;
+  border: 1.5px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all 0.2s;
+}
+.check-item.done .check-box {
+  background: var(--accent); border-color: var(--accent);
+}
+.check-checkmark { color: #000; font-size: 10px; font-weight: 700; display: none; }
+.check-item.done .check-checkmark { display: block; }
+.check-text { font-size: 13px; flex: 1; }
+.check-item.done .check-text { text-decoration: line-through; color: var(--text2); }
+.check-time { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; }
+.progress-bar-check {
+  height: 4px; background: var(--bg3); border-radius: 2px;
+  margin-top: 1rem; overflow: hidden;
+}
+.progress-fill-check {
+  height: 4px; background: var(--accent); border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+/* CURRENT TIME BLOCK */
+.now-banner {
+  background: var(--accent-dim);
+  border: 1px solid rgba(0,255,135,0.3);
+  border-radius: 12px; padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+  display: flex; align-items: center; gap: 16px;
+}
+.now-time {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px; letter-spacing: 2px; color: var(--accent);
+  white-space: nowrap;
+}
+.now-label { font-size: 10px; color: var(--accent); font-family: 'DM Mono', monospace; letter-spacing: 0.15em; text-transform: uppercase; }
+.now-activity { font-size: 15px; font-weight: 500; color: var(--text); }
+.now-next { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem 3rem;
+  text-align: center;
+  font-size: 12px; color: var(--text3);
+  font-family: 'DM Mono', monospace;
+}
+footer span { color: var(--accent); }
+
+/* PAGE SECTIONS */
+.page { display: none; }
+.page.active { display: block; }
+
+/* FULL PAGE SECTIONS */
+.full-section {
+  min-height: 100vh;
+  padding-top: 80px;
+  padding-bottom: 4rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .profile-card { display: none; }
+  section { padding: 3rem 1.25rem; }
+  nav { padding: 0 1.25rem; }
+  .nav-links { display: none; }
+  .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+  .supps-grid { grid-template-columns: repeat(2, 1fr); }
+  .goals-grid { grid-template-columns: repeat(2, 1fr); }
+  .nutrition-grid { grid-template-columns: 1fr; }
+  .workout-week { grid-template-columns: repeat(4, 1fr); }
+  .body-diagram { grid-template-columns: 1fr; }
+}
+
+/* ANIMATIONS */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.hero-eyebrow { animation: fadeInUp 0.6s ease both; }
+.hero-title { animation: fadeInUp 0.6s 0.1s ease both; }
+.hero-subtitle { animation: fadeInUp 0.6s 0.2s ease both; }
+.hero-ctas { animation: fadeInUp 0.6s 0.3s ease both; }
+
+/* GLOW */
+.glow-dot {
+  position: absolute; border-radius: 50%;
+  filter: blur(80px); pointer-events: none; opacity: 0.15;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">HUB<span>PROTOCOL</span></div>
+  <ul class="nav-links">
+    <li><a href="#today" onclick="showSection('today')">Today</a></li>
+    <li><a href="#schedule" onclick="showSection('schedule')">Schedule</a></li>
+    <li><a href="#body" onclick="showSection('body')">Body</a></li>
+    <li><a href="#workout" onclick="showSection('workout')">Training</a></li>
+    <li><a href="#nutrition" onclick="showSection('nutrition')">Nutrition</a></li>
+    <li><a href="#supps" onclick="showSection('supps')">Supplements</a></li>
+    <li><a href="#tools" onclick="showSection('tools')">Tools</a></li>
+    <li><a href="#gaps" onclick="showSection('gaps')">Fix List</a></li>
+  </ul>
+  <div class="nav-live">
+    <div class="live-dot"></div>
+    <span id="nav-clock">--:--</span>
+  </div>
+</nav>
+
+<!-- HERO / HOME -->
+<div id="home" class="page active">
+<div class="hero">
+  <div class="glow-dot" style="width:400px;height:400px;background:var(--accent);top:-100px;right:10%;"></div>
+  <div class="glow-dot" style="width:300px;height:300px;background:var(--blue);bottom:10%;left:-5%;"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">Huberman Protocol — Personalized</div>
+      <div class="hero-title">YOUR<br><span class="accent">DAILY</span><br>SYSTEM</div>
+      <div class="hero-subtitle">Science-backed daily routine built around your InBody scan, college schedule, and performance goals. Age 18 · 170 lbs · 14.9% BF · 36.5 kg muscle.</div>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#today" onclick="showSection('today')">View Today</a>
+        <a class="btn-secondary" href="#body" onclick="showSection('body')">My Stats</a>
+      </div>
+    </div>
+    <div class="profile-card">
+      <div class="profile-avatar">AH</div>
+      <div class="profile-name">Your Protocol</div>
+      <div class="profile-sub">DOB: FEB 18, 2007 · AGE 18</div>
+      <div class="profile-stats">
+        <div class="pstat">
+          <div class="pstat-val">170</div>
+          <div class="pstat-label">lbs · weight</div>
+          <div><span class="pstat-badge pb-green">77.1 kg</span></div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val">14.9%</div>
+          <div class="pstat-label">body fat</div>
+          <div><span class="pstat-badge pb-green">Optimal</span></div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val">36.5</div>
+          <div class="pstat-label">kg muscle</div>
+          <div><span class="pstat-badge pb-blue">High</span></div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val">2744</div>
+          <div class="pstat-label">kcal TEE</div>
+          <div><span class="pstat-badge pb-amber">Daily burn</span></div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val">9.5</div>
+          <div class="pstat-label">BWI score</div>
+          <div><span class="pstat-badge pb-green">Mar 2026</span></div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val">6:15</div>
+          <div class="pstat-label">wake target</div>
+          <div><span class="pstat-badge pb-blue">10:45pm bed</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TODAY -->
+<div id="today" class="page full-section">
+<section>
+  <div class="section-header">
+    <div class="section-eyebrow">Live View</div>
+    <div class="section-title">TODAY</div>
+    <div class="section-sub">What you should be doing right now based on the time</div>
+  </div>
+  <div class="now-banner">
+    <div>
+      <div class="now-label">Current Time</div>
+      <div class="now-time" id="now-time">--:--</div>
+    </div>
+    <div style="width:1px;height:50px;background:var(--border)"></div>
+    <div>
+      <div class="now-label">You should be</div>
+      <div class="now-activity" id="now-activity">Loading...</div>
+      <div class="now-next" id="now-next"></div>
+    </div>
+  </div>
+
+  <div class="checklist-day">
+    <div class="checklist-header">
+      <div class="checklist-title">DAILY CHECKLIST</div>
+      <div class="checklist-progress" id="check-progress">0 / 12</div>
+    </div>
+    <div class="check-list" id="check-list">
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-checkmark">✓</span></div><div class="check-text">Wake up — drink 2 glasses of water immediately</div><div class="check-time">6:15am</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-checkmark">✓</span></div><div class="check-text">Go outside for 8–10 min sunlight — no sunglasses</div><div class="check-time">6:20am</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-checkmark">✓</span></div><div class="check-text">Cold shower — 90 seconds minimum on cold</div><div class="check-time">6:30am</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-checkmark">✓</span></div><div class="check-text">Take morning supplements with breakfast (D3+K2, Omega-3 x2, Focus Factor, Creatine 5g)</div><div class="check-time">6:45am</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-checkmark">✓</span></div><div class="check-text">Breakfast — 50–55g protein target</div><div class="check-time">6:50am</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-checkmark">✓</span></div><div class="check-text">First caffeine — 90 min after waking (7:45am earliest)</div><div class="check-time">7:45am</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-checkmark">✓</span></div><div class="check-text">Lunch — 55–60g protein (prepped meal from home)</div><div class="check-time">12:00pm</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-checkmark">✓</span></div><div class="check-text">Take Collagen + Biotin 6 tabs — 60 min before gym</div><div class="check-time">5:00pm</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-checkmark">✓</span></div><div class="check-text">GYM — 60 min session, phone away</div><div class="check-time">6:00pm</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-checkmark">✓</span></div><div class="check-text">Post-workout shake — 40g whey + 5g creatine within 45 min</div><div class="check-time">7:10pm</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-checkmark">✓</span></div><div class="check-text">Dinner — carb-forward meal + Ashwagandha 1000mg + Omega-3 x2</div><div class="check-time">7:30pm</div></div>
+      <div class="check-item" onclick="toggleCheck(this)"><div class="check-box"><span class="check-checkmark">✓</span></div><div class="check-text">Sleep stack — Magnesium L-Threonate 2000mg + Apigenin 50mg. Lights out 10:45pm</div><div class="check-time">9:45pm</div></div>
+    </div>
+    <div class="progress-bar-check">
+      <div class="progress-fill-check" id="progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- SCHEDULE -->
+<div id="schedule" class="page full-section">
+<section>
+  <div class="section-header">
+    <div class="section-eyebrow">Hour by Hour</div>
+    <div class="section-title">DAILY SCHEDULE</div>
+    <div class="section-sub">Full timeline for every day type. Tap a day to load.</div>
+  </div>
+  <div class="day-nav">
+    <button class="day-btn active" onclick="showTimeline('college')">Mon/Tue/Thu — College + Gym</button>
+    <button class="day-btn" onclick="showTimeline('wed')">Wednesday — College + Rest</button>
+    <button class="day-btn" onclick="showTimeline('sun')">Sunday — Zone 2</button>
+    <button class="day-btn" onclick="showTimeline('fri')">Friday — HIIT</button>
+    <button class="day-btn" onclick="showTimeline('sat')">Saturday — Recovery</button>
+  </div>
+
+  <div id="tl-college" class="timeline active">
+    <div class="tl-item"><div class="tl-time">6:15am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-blue"><div class="tl-title">Wake — hydration + supplements</div><div class="tl-detail"><span class="tag tg-blue">2 glasses water</span><span class="tag tg-blue">D3+K2 · Omega-3 x2 · Creatine 5g</span> Take with breakfast (fat-soluble supps need food). No phone for first 30 min.</div></div></div>
+    <div class="tl-item"><div class="tl-time">6:20am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-blue"><div class="tl-title">Sunlight exposure — 8–10 min</div><div class="tl-detail"><span class="tag tg-blue">no sunglasses</span><span class="tag tg-blue">no windows</span> Walk outside. SoCal sun is up. Sets cortisol pulse, locks circadian rhythm. #1 most important habit.</div></div></div>
+    <div class="tl-item"><div class="tl-time">6:30am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-teal"><div class="tl-title">Cold shower — 90 seconds minimum</div><div class="tl-detail"><span class="tag tg-teal">dopamine +250%</span><span class="tag tg-teal">norepinephrine spike</span> End on full cold. Your most powerful free cortisol management tool. Non-negotiable given your high stress rating.</div></div></div>
+    <div class="tl-item"><div class="tl-time">6:45am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-amber"><div class="tl-title">Breakfast — 50–55g protein</div><div class="tl-detail"><span class="tag tg-amber">4 eggs + Greek yogurt + whey</span><span class="tag tg-amber">take supps with this meal</span> D3+K2, Focus Factor 2 tabs, Omega-3 x2 taken here with fat from food. 10 min max prep.</div></div></div>
+    <div class="tl-item"><div class="tl-time">7:00am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-purple"><div class="tl-title">Deep study block — hardest subject</div><div class="tl-detail"><span class="tag tg-purple">MATH 3A / ACCT 1B</span><span class="tag tg-purple">no caffeine yet</span> Brain primed from sunlight + cold. Peak neuroplasticity window. No caffeine yet — adenosine clearing.</div></div></div>
+    <div class="tl-item"><div class="tl-time">7:45am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-amber"><div class="tl-title">First caffeine — 90 min after wake</div><div class="tl-detail"><span class="tag tg-amber">black coffee · 100–150mg</span><span class="tag tg-amber">stop by 12pm</span> Adenosine fully cleared. No afternoon crash. Last caffeine before noon.</div></div></div>
+    <div class="tl-item"><div class="tl-time">8:15am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-gray"><div class="tl-title">Commute — active study (under 30 min)</div><div class="tl-detail"><span class="tag tg-gray">audio lectures · flashcards</span> Under 30 min commute. Use it. Review notes or listen to recorded material.</div></div></div>
+    <div class="tl-item"><div class="tl-time">9:00am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-gray"><div class="tl-title">Classes begin</div><div class="tl-detail"><span class="tag tg-gray">MATH 3A · 9am</span><span class="tag tg-gray">ACCT 1B · 1pm</span> Front row. Handwrite notes. Active engagement. No phone during lecture.</div></div></div>
+    <div class="tl-item"><div class="tl-time">12:00pm</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-amber"><div class="tl-title">Meal 1 — break the fast top-up</div><div class="tl-detail"><span class="tag tg-amber">55–60g protein</span><span class="tag tg-amber">prepped from home</span> Ground beef or chicken (150g) + rice (100g dry) + veg. This is your biggest meal of the day.</div></div></div>
+    <div class="tl-item"><div class="tl-time">3:30pm</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-purple"><div class="tl-title">NSDR reset — 10–15 min Yoga Nidra</div><div class="tl-detail"><span class="tag tg-purple">dopamine restore</span><span class="tag tg-purple">free on YouTube</span> Post-class brain drain. NSDR restores depleted dopamine. You will train 20% harder with this reset. Not optional on heavy training days.</div></div></div>
+    <div class="tl-item"><div class="tl-time">5:00pm</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-green"><div class="tl-title">Collagen protocol — 60 min pre-gym</div><div class="tl-detail"><span class="tag tg-green">6 tabs Youtheory · empty stomach</span><span class="tag tg-green">with water + vitamin C</span> Shaw protocol: collagen + Vit C 60 min pre-exercise = max tendon collagen synthesis during workout.</div></div></div>
+    <div class="tl-item"><div class="tl-time">5:30pm</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-green"><div class="tl-title">Pre-workout (heavy days only)</div><div class="tl-detail"><span class="tag tg-green">Mon legs · Tue chest/back only</span> Alpha-GPC 300mg + L-Tyrosine 500mg. NOT every session. Thu shoulders/arms: skip — save neurological resources.</div></div></div>
+    <div class="tl-item"><div class="tl-time">6:00pm</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-green"><div class="tl-title">GYM — 60 min session</div><div class="tl-detail"><span class="tag tg-green">Mon: Legs</span><span class="tag tg-teal">Tue: Chest + Back</span><span class="tag tg-purple">Thu: Shoulders + Arms</span> Phone away. Month A: 4–8 reps, 3–4 sets. Month B: 8–15 reps, 2–3 sets. Finish with 3 min slow exhale breathing.</div></div></div>
+    <div class="tl-item"><div class="tl-time">7:10pm</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-amber"><div class="tl-title">Post-workout shake — drive home</div><div class="tl-detail"><span class="tag tg-amber">40g whey + 5g creatine + banana</span><span class="tag tg-amber">within 45 min</span> Anabolic window. Your 36.5 kg muscle needs this. Don't skip.</div></div></div>
+    <div class="tl-item"><div class="tl-time">7:30pm</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-amber"><div class="tl-title">Meal 2 — carb-forward dinner</div><div class="tl-detail"><span class="tag tg-amber">45–55g protein</span><span class="tag tg-amber">80–120g carbs</span><span class="tag tg-teal">Ashwagandha 1000mg here</span> Rice/pasta + chicken/fish + veg. Take Omega-3 x2 + Focus Factor 2 tabs + Ashwagandha with dinner.</div></div></div>
+    <div class="tl-item"><div class="tl-time">9:30pm</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-coral"><div class="tl-title">Wind-down — dim all lights</div><div class="tl-detail"><span class="tag tg-coral">no overhead LEDs</span><span class="tag tg-coral">warm lamps only</span> Bright overhead light blocks melatonin for up to 3 hrs. This step determines sleep quality.</div></div></div>
+    <div class="tl-item"><div class="tl-time">9:45pm</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-pink"><div class="tl-title">Sleep stack — 60 min before bed</div><div class="tl-detail"><span class="tag tg-pink">Magnesium L-Threonate 2000mg</span><span class="tag tg-pink">Apigenin 50mg</span> Phone on airplane mode NOW. Read physical book. Stack takes 30–60 min to work.</div></div></div>
+    <div class="tl-item"><div class="tl-time">10:45pm</div><div class="tl-line"><div class="tl-dot"></div></div><div class="tl-content c-gray"><div class="tl-title">Lights out — 7.5 hrs sleep</div><div class="tl-detail"><span class="tag tg-gray">cool 65–68°F</span><span class="tag tg-gray">fully dark</span><span class="tag tg-gray">no phone in bed</span> Wake 6:15am = 7.5 hrs. Target 10:15pm for full 8 hrs (optimal for age 18).</div></div></div>
+  </div>
+
+  <div id="tl-wed" class="timeline">
+    <div class="tl-item"><div class="tl-time">6:15am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-blue"><div class="tl-title">Wake — full morning protocol</div><div class="tl-detail"><span class="tag tg-blue">water · supps · sunlight · cold shower</span> Same morning sequence. Consistency is the protocol.</div></div></div>
+    <div class="tl-item"><div class="tl-time">6:45am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-amber"><div class="tl-title">Breakfast — same protein target</div><div class="tl-detail"><span class="tag tg-amber">50–55g protein</span> Do not reduce food on rest days. Muscles rebuild from Mon/Tue — protein stays identical.</div></div></div>
+    <div class="tl-item"><div class="tl-time">7:00am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-purple"><div class="tl-title">Best academic window of the week</div><div class="tl-detail"><span class="tag tg-purple">no gym pressure</span><span class="tag tg-purple">MATH 3A hardest problems</span> No gym tonight = full cognitive energy. Tackle your hardest problem sets NOW. 45–60 min pure focus.</div></div></div>
+    <div class="tl-item"><div class="tl-time">9:00am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-gray"><div class="tl-title">College classes</div><div class="tl-detail"><span class="tag tg-gray">no gym tonight = mental freedom</span> Full presence. Ask questions. Use Wednesday fully.</div></div></div>
+    <div class="tl-item"><div class="tl-time">3:30pm</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-teal"><div class="tl-title">NSDR 20 min OR 30 min walk</div><div class="tl-detail"><span class="tag tg-teal">optic flow walk</span><span class="tag tg-teal">no gym today</span> Active recovery. Full NSDR or easy outdoor walk. Reduces cortisol from 6 hrs of class.</div></div></div>
+    <div class="tl-item"><div class="tl-time">4:30pm</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-purple"><div class="tl-title">Deep study block #2 — 90–120 min</div><div class="tl-detail"><span class="tag tg-purple">highest focus day of week</span> Wednesday afternoon is your prime academic output session. Papers, hard math, exam prep.</div></div></div>
+    <div class="tl-item"><div class="tl-time">7:00pm</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-amber"><div class="tl-title">Meal 2 — slightly reduced carbs (rest day)</div><div class="tl-detail"><span class="tag tg-amber">rest day: ~2,500 kcal</span> Same protein, reduce carbs to 60–80g. No training = less glycogen demand.</div></div></div>
+    <div class="tl-item"><div class="tl-time">9:45pm</div><div class="tl-line"><div class="tl-dot"></div></div><div class="tl-content c-pink"><div class="tl-title">Sleep stack + lights out 10:45pm</div><div class="tl-detail"><span class="tag tg-pink">Wed sleep = most critical of week</span> Bridges Tue recovery into Thu performance. Full stack.</div></div></div>
+  </div>
+
+  <div id="tl-sun" class="timeline">
+    <div class="tl-item"><div class="tl-time">6:15am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-blue"><div class="tl-title">Wake — extended morning protocol</div><div class="tl-detail"><span class="tag tg-blue">15 min sunlight</span><span class="tag tg-blue">2 min cold shower</span> Free day = full protocol. Longer sunlight, longer cold. No rush.</div></div></div>
+    <div class="tl-item"><div class="tl-time">8:00am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-purple"><div class="tl-title">Deep study or personal project</div><div class="tl-detail"><span class="tag tg-purple">60–75 min</span> Pre-cardio focus block. Best cognitive window of free days.</div></div></div>
+    <div class="tl-item"><div class="tl-time">9:00am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-teal"><div class="tl-title">Zone 2 cardio — 60 min</div><div class="tl-detail"><span class="tag tg-teal">jog · bike · row</span><span class="tag tg-teal">120–140 bpm</span><span class="tag tg-teal">conversational pace</span> Directly targets your torso fat (7.1 kg high on InBody). Steady state. Podcast OK. Heart rate 120–140 bpm.</div></div></div>
+    <div class="tl-item"><div class="tl-time">10:15am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-amber"><div class="tl-title">Post-cardio shake + NSDR optional</div><div class="tl-detail"><span class="tag tg-amber">30–40g whey + creatine</span> Lighter post-workout. Full Meal 1 at 12:30pm. Optional 15 min NSDR if tired.</div></div></div>
+    <div class="tl-item"><div class="tl-time">12:30pm</div><div class="tl-line"><div class="tl-dot"></div></div><div class="tl-content c-amber"><div class="tl-title">Meal 1 — largest of free days</div><div class="tl-detail"><span class="tag tg-amber">60–70g protein</span> Salmon or ground beef 200g + sweet potato + large veg + olive oil. Living at home: cook properly.</div></div></div>
+  </div>
+
+  <div id="tl-fri" class="timeline">
+    <div class="tl-item"><div class="tl-time">6:15am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-blue"><div class="tl-title">Wake — full morning protocol</div><div class="tl-detail"><span class="tag tg-blue">15 min sunlight · 2 min cold</span> Extended free day morning protocol.</div></div></div>
+    <div class="tl-item"><div class="tl-time">8:00am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-purple"><div class="tl-title">Study block pre-HIIT</div><div class="tl-detail"><span class="tag tg-purple">no class pressure</span> 60–75 min focused work before training.</div></div></div>
+    <div class="tl-item"><div class="tl-time">9:00am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-red"><div class="tl-title">HIIT sprints — 25 min</div><div class="tl-detail"><span class="tag tg-red">8 rounds</span><span class="tag tg-red">20 sec all-out / 40 sec walk</span> Warm up 5 min. 8 rounds: 20 sec max effort sprint + 40 sec walk recovery. Cool down 5 min. Maximizes post-exercise fat oxidation for hours. Indirectly trains legs (Mon direct).</div></div></div>
+    <div class="tl-item"><div class="tl-time">9:30am</div><div class="tl-line"><div class="tl-dot"></div></div><div class="tl-content c-amber"><div class="tl-title">Post-HIIT shake + meal prep reminder</div><div class="tl-detail"><span class="tag tg-amber">30g whey + creatine</span><span class="tag tg-amber">meal prep tomorrow (Sat)</span> Full Meal 1 at 12:30pm. Tomorrow = Saturday meal prep day.</div></div></div>
+  </div>
+
+  <div id="tl-sat" class="timeline">
+    <div class="tl-item"><div class="tl-time">6:30am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-blue"><div class="tl-title">Wake slightly later — 6:30am max</div><div class="tl-detail"><span class="tag tg-blue">don't pass 7am</span> Sleeping past 7am shifts your clock. 6:30am = extra 15 min without circadian drift.</div></div></div>
+    <div class="tl-item"><div class="tl-time">6:35am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-blue"><div class="tl-title">20 min sunlight walk — longest of week</div><div class="tl-detail"><span class="tag tg-blue">no headphones · no destination</span> Active cortisol clearance from college week. Pure optic flow.</div></div></div>
+    <div class="tl-item"><div class="tl-time">9:00am</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-amber"><div class="tl-title">MEAL PREP — most important 60 min of the week</div><div class="tl-detail"><span class="tag tg-amber">cook for 5 days</span><span class="tag tg-amber">1 kg protein · 5 cups rice · roasted veg</span> This single hour eliminates every bad nutrition decision Mon–Fri. Your 155–170g protein target lives or dies here.</div></div></div>
+    <div class="tl-item"><div class="tl-time">1:00pm</div><div class="tl-line"><div class="tl-dot"></div><div class="tl-connector"></div></div><div class="tl-content c-amber"><div class="tl-title">Meal 1 — eat with family</div><div class="tl-detail"><span class="tag tg-amber">social eating lowers cortisol</span> Enjoy. Social bonding is a documented cortisol reducer per Huberman.</div></div></div>
+    <div class="tl-item"><div class="tl-time">7:00pm</div><div class="tl-line"><div class="tl-dot"></div></div><div class="tl-content c-amber"><div class="tl-title">Biggest carb load of the week</div><div class="tl-detail"><span class="tag tg-amber">glycogen refuel before Sunday Zone 2</span> Full rice + protein dinner. Refuels glycogen for tomorrow's 60-min Zone 2 session.</div></div></div>
+  </div>
+</section>
+</div>
+
+<!-- BODY STATS -->
+<div id="body" class="page full-section">
+<section>
+  <div class="section-header">
+    <div class="section-eyebrow">InBody Scan · March 16, 2026</div>
+    <div class="section-title">BODY STATS</div>
+    <div class="section-sub">BWI Score 9.5 · Nutrishop Laguna Niguel · 5 scans tracked</div>
+  </div>
+  <div class="metrics-grid">
+    <div class="metric-card mc-green"><div class="metric-eyebrow">Body weight</div><div class="metric-value">170<span class="metric-unit">lbs</span></div><div class="metric-label">77.1 kg confirmed</div><div class="metric-status pb-amber">Current</div></div>
+    <div class="metric-card mc-blue"><div class="metric-eyebrow">Body fat</div><div class="metric-value">14.9<span class="metric-unit">%</span></div><div class="metric-label">11.5 kg total fat</div><div class="metric-status pb-green">Optimal</div></div>
+    <div class="metric-card mc-green"><div class="metric-eyebrow">Skeletal muscle</div><div class="metric-value">36.5<span class="metric-unit">kg</span></div><div class="metric-label">80.5 lbs</div><div class="metric-status pb-blue">High</div></div>
+    <div class="metric-card mc-teal"><div class="metric-eyebrow">Lean body mass</div><div class="metric-value">65.4<span class="metric-unit">kg</span></div><div class="metric-label">144 lbs LBM</div><div class="metric-status pb-blue">High</div></div>
+    <div class="metric-card mc-amber"><div class="metric-eyebrow">BMR</div><div class="metric-value">1782<span class="metric-unit">kcal</span></div><div class="metric-label">At rest baseline</div><div class="metric-status pb-amber">Daily</div></div>
+    <div class="metric-card mc-amber"><div class="metric-eyebrow">TEE</div><div class="metric-value">2744<span class="metric-unit">kcal</span></div><div class="metric-label">Total daily burn</div><div class="metric-status pb-amber">Active</div></div>
+    <div class="metric-card mc-purple"><div class="metric-eyebrow">Visceral fat level</div><div class="metric-value">6</div><div class="metric-label">51 cm² area</div><div class="metric-status pb-green">Balanced</div></div>
+    <div class="metric-card mc-pink"><div class="metric-eyebrow">Bio age</div><div class="metric-value">19</div><div class="metric-label">1 yr above (muscle bias)</div><div class="metric-status pb-amber">Note</div></div>
+  </div>
+
+  <div class="progress-chart">
+    <div class="chart-title">10-MONTH PROGRESS</div>
+    <div class="chart-sub">Jun 2025 → Mar 2026 · Lean bulk in progress</div>
+    <div class="chart-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:var(--text2)"></div>Weight (kg)</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--blue)"></div>Lean Body Mass</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Skeletal Muscle</div>
+      <div class="legend-item"><div class="legend-dot" style="background:var(--amber)"></div>Fat Mass</div>
+    </div>
+    <div class="chart-area">
+      <svg class="chart-svg" viewBox="0 0 700 180" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="gAccent" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#00ff87" stop-opacity="0.3"/><stop offset="100%" stop-color="#00ff87" stop-opacity="0"/></linearGradient>
+        </defs>
+        <!-- Grid lines -->
+        <line x1="0" y1="36" x2="700" y2="36" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <line x1="0" y1="72" x2="700" y2="72" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <line x1="0" y1="108" x2="700" y2="108" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <line x1="0" y1="144" x2="700" y2="144" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+        <!-- Weight line -->
+        <polyline points="70,52 210,58 350,54 490,30 630,33" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2" stroke-linejoin="round"/>
+        <!-- LBM line -->
+        <polyline points="70,90 210,96 350,100 490,88 630,62" fill="none" stroke="#4a9eff" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Muscle line -->
+        <polyline points="70,110 210,118 350,118 490,114 630,95" fill="none" stroke="#00ff87" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Fat line -->
+        <polyline points="70,148 210,146 350,142 490,136 630,152" fill="none" stroke="#ffb340" stroke-width="2" stroke-linejoin="round"/>
+        <!-- Data points -->
+        <circle cx="70" cy="52" r="4" fill="rgba(255,255,255,0.6)"/>
+        <circle cx="210" cy="58" r="4" fill="rgba(255,255,255,0.6)"/>
+        <circle cx="350" cy="54" r="4" fill="rgba(255,255,255,0.6)"/>
+        <circle cx="490" cy="30" r="4" fill="rgba(255,255,255,0.6)"/>
+        <circle cx="630" cy="33" r="5" fill="var(--accent)"/>
+        <circle cx="70" cy="90" r="4" fill="#4a9eff"/>
+        <circle cx="630" cy="62" r="5" fill="#4a9eff"/>
+        <circle cx="70" cy="110" r="4" fill="#00ff87"/>
+        <circle cx="630" cy="95" r="5" fill="#00ff87"/>
+        <!-- Labels -->
+        <text x="645" y="35" fill="#f0f0f0" font-size="10" font-family="DM Mono,monospace">76.9</text>
+        <text x="645" y="65" fill="#4a9eff" font-size="10" font-family="DM Mono,monospace">65.4</text>
+        <text x="645" y="98" fill="#00ff87" font-size="10" font-family="DM Mono,monospace">36.5</text>
+        <text x="645" y="155" fill="#ffb340" font-size="10" font-family="DM Mono,monospace">11.5</text>
+      </svg>
+    </div>
+    <div class="chart-dates">
+      <span>Jun 2025</span><span>Jul 2025</span><span>Aug 2025</span><span>Feb 2026</span><span>Mar 2026 ★</span>
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-top:3rem">
+    <div class="section-eyebrow">Segmental</div>
+    <div class="section-title" style="font-size:32px">MUSCLE MAP</div>
+  </div>
+  <div class="body-diagram">
+    <div class="seg-side">
+      <div class="seg-item-card"><div class="seg-item-name">Left Arm Lean</div><div class="seg-item-val" style="color:var(--accent)">3.69<span style="font-size:14px;color:var(--text2)"> kg</span></div><div class="seg-item-status" style="color:var(--blue)">High · dominant side</div></div>
+      <div class="seg-item-card"><div class="seg-item-name">Left Arm Fat</div><div class="seg-item-val" style="color:var(--text2)">0.52<span style="font-size:14px;color:var(--text2)"> kg</span></div><div class="seg-item-status" style="color:var(--accent)">Optimal</div></div>
+      <div class="seg-item-card"><div class="seg-item-name">Left Leg Lean</div><div class="seg-item-val" style="color:var(--blue)">9.48<span style="font-size:14px;color:var(--text2)"> kg</span></div><div class="seg-item-status" style="color:var(--amber)">Weaker leg — train first</div></div>
+      <div class="seg-item-card"><div class="seg-item-name">Left Leg Fat</div><div class="seg-item-val" style="color:var(--text2)">1.63<span style="font-size:14px;color:var(--text2)"> kg</span></div><div class="seg-item-status" style="color:var(--amber)">Slightly high</div></div>
+    </div>
+    <div class="body-center">
+      <div class="body-torso"><div class="body-torso-val">28.2 kg</div><div class="body-torso-label">Torso Lean Mass</div></div>
+      <div class="seg-item-card" style="width:100%;text-align:center"><div class="seg-item-name">Torso Fat</div><div class="seg-item-val" style="color:var(--amber);font-size:20px">7.1 kg</div><div class="seg-item-status" style="color:var(--amber)">Primary recomp target</div></div>
+      <div class="seg-item-card" style="width:100%;text-align:center"><div class="seg-item-name">Waist-to-Hip</div><div class="seg-item-val" style="color:var(--accent);font-size:20px">0.77</div><div class="seg-item-status" style="color:var(--accent)">Optimal</div></div>
+    </div>
+    <div class="seg-side">
+      <div class="seg-item-card"><div class="seg-item-name">Right Arm Lean</div><div class="seg-item-val" style="color:var(--blue)">3.63<span style="font-size:14px;color:var(--text2)"> kg</span></div><div class="seg-item-status" style="color:var(--amber)">Slightly weaker — balance it</div></div>
+      <div class="seg-item-card"><div class="seg-item-name">Right Arm Fat</div><div class="seg-item-val" style="color:var(--text2)">0.56<span style="font-size:14px;color:var(--text2)"> kg</span></div><div class="seg-item-status" style="color:var(--amber)">Slightly high</div></div>
+      <div class="seg-item-card"><div class="seg-item-name">Right Leg Lean</div><div class="seg-item-val" style="color:var(--accent)">9.68<span style="font-size:14px;color:var(--text2)"> kg</span></div><div class="seg-item-status" style="color:var(--blue)">Dominant leg</div></div>
+      <div class="seg-item-card"><div class="seg-item-name">Right Leg Fat</div><div class="seg-item-val" style="color:var(--text2)">1.68<span style="font-size:14px;color:var(--text2)"> kg</span></div><div class="seg-item-status" style="color:var(--amber)">Slightly high</div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- TRAINING -->
+<div id="workout" class="page full-section">
+<section>
+  <div class="section-header">
+    <div class="section-eyebrow">Huberman Foundational Fitness Protocol</div>
+    <div class="section-title">TRAINING</div>
+    <div class="section-sub">Tap a day to see exact exercises, sets, and reps</div>
+  </div>
+  <div class="workout-week">
+    <div class="workout-day cardio-day" onclick="showWorkout('sun')"><div class="wd-name">Sun</div><div class="wd-focus">Zone 2 Cardio</div><div class="wd-type">60 min</div></div>
+    <div class="workout-day gym-day" onclick="showWorkout('mon')"><div class="wd-name">Mon</div><div class="wd-focus">Legs</div><div class="wd-type">6pm gym</div></div>
+    <div class="workout-day gym-day" onclick="showWorkout('tue')"><div class="wd-name">Tue</div><div class="wd-focus">Chest + Back</div><div class="wd-type">6pm gym</div></div>
+    <div class="workout-day rest-day" onclick="showWorkout('wed')"><div class="wd-name">Wed</div><div class="wd-focus">Rest</div><div class="wd-type">active recovery</div></div>
+    <div class="workout-day gym-day" onclick="showWorkout('thu')"><div class="wd-name">Thu</div><div class="wd-focus">Shoulders + Arms</div><div class="wd-type">6pm gym</div></div>
+    <div class="workout-day cardio-day" onclick="showWorkout('fri')"><div class="wd-name">Fri</div><div class="wd-focus">HIIT Sprints</div><div class="wd-type">25 min</div></div>
+    <div class="workout-day rest-day" onclick="showWorkout('sat')"><div class="wd-name">Sat</div><div class="wd-focus">Full Rest</div><div class="wd-type">meal prep</div></div>
+  </div>
+
+  <div id="wd-sun" class="workout-detail active">
+    <div class="wd-title">ZONE 2 CARDIO — SUNDAY</div>
+    <div class="wd-sub">60 min · Heart rate 120–140 bpm · Conversational pace · Directly targets torso fat (7.1 kg)</div>
+    <div class="exercise-list">
+      <div class="exercise-item"><div><div class="ex-name">Warm-up walk</div><div class="ex-note">5 min easy walking</div></div><div class="ex-sets" style="color:var(--text2)">1 set</div><div class="ex-reps">5 min</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Steady jog / bike / row</div><div class="ex-note">Conversational pace — you can talk but it's slightly uncomfortable</div></div><div class="ex-sets">Zone 2</div><div class="ex-reps">50 min</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Cool-down walk</div><div class="ex-note">Heart rate back below 100 bpm</div></div><div class="ex-sets" style="color:var(--text2)">1 set</div><div class="ex-reps">5 min</div></div>
+    </div>
+  </div>
+
+  <div id="wd-mon" class="workout-detail">
+    <div class="wd-title">LEGS — MONDAY</div>
+    <div class="wd-sub">10 min hip mobility warm-up · 50–60 min working sets · Month A: 4–8 reps / Month B: 8–15 reps</div>
+    <div class="exercise-list">
+      <div class="exercise-item"><div><div class="ex-name">Hip mobility warm-up</div><div class="ex-note">90/90 stretches, hip circles, leg swings</div></div><div class="ex-sets" style="color:var(--text2)">warm-up</div><div class="ex-reps">10 min</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Barbell squat</div><div class="ex-note">Full depth · Primary quad/glute compound</div></div><div class="ex-sets">3–4 sets</div><div class="ex-reps">4–8 / 8–15</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Romanian Deadlift (RDL)</div><div class="ex-note">Hip hinge · Hamstring stretch position · Slow eccentric</div></div><div class="ex-sets">3–4 sets</div><div class="ex-reps">4–8 / 8–15</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Bulgarian Split Squat</div><div class="ex-note">Start with LEFT leg first — weaker side (9.48 kg vs 9.68 kg)</div></div><div class="ex-sets">3 sets</div><div class="ex-reps">8–12 each</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Leg Press</div><div class="ex-note">Full range of motion · Do not lock knees</div></div><div class="ex-sets">3 sets</div><div class="ex-reps">8–15</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Tibialis Raises</div><div class="ex-note">Ben Patrick protocol · Injury prevention · Against wall</div></div><div class="ex-sets">2–3 sets</div><div class="ex-reps">15–20</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Calf Raises</div><div class="ex-note">Full range, pause at bottom stretch</div></div><div class="ex-sets">3 sets</div><div class="ex-reps">12–20</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Down-regulation breathing</div><div class="ex-note">Extended exhales · Shifts to parasympathetic before leaving gym</div></div><div class="ex-sets" style="color:var(--text2)">finish</div><div class="ex-reps">3 min</div></div>
+    </div>
+  </div>
+
+  <div id="wd-tue" class="workout-detail">
+    <div class="wd-title">CHEST + BACK — TUESDAY</div>
+    <div class="wd-sub">10 min shoulder mobility warm-up · Push/Pull method · Month A: 4–8 reps / Month B: 8–15 reps</div>
+    <div class="exercise-list">
+      <div class="exercise-item"><div><div class="ex-name">Shoulder mobility warm-up</div><div class="ex-note">Arm circles, band pull-aparts, face pulls light</div></div><div class="ex-sets" style="color:var(--text2)">warm-up</div><div class="ex-reps">10 min</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Incline Barbell Press</div><div class="ex-note">Upper chest focus · Max contraction at top</div></div><div class="ex-sets">3–4 sets</div><div class="ex-reps">4–8 / 8–15</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Pull-ups / Weighted Pull-ups</div><div class="ex-note">Full hang at bottom · Chin over bar at top</div></div><div class="ex-sets">3–4 sets</div><div class="ex-reps">4–8 / 8–12</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Cable Chest Fly</div><div class="ex-note">Stretch position at start · Lengthened pec emphasis</div></div><div class="ex-sets">3 sets</div><div class="ex-reps">10–15</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Seated Cable Row</div><div class="ex-note">Full stretch at front · Retract scapula at contraction</div></div><div class="ex-sets">3–4 sets</div><div class="ex-reps">8–15</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Neck Training — Lateral Raises</div><div class="ex-note">Huberman protocol · Lie on side with light plate</div></div><div class="ex-sets">2 sets</div><div class="ex-reps">10–15 each side</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Down-regulation breathing</div><div class="ex-note">3 min slow exhales before leaving gym</div></div><div class="ex-sets" style="color:var(--text2)">finish</div><div class="ex-reps">3 min</div></div>
+    </div>
+  </div>
+
+  <div id="wd-wed" class="workout-detail">
+    <div class="wd-title">ACTIVE RECOVERY — WEDNESDAY</div>
+    <div class="wd-sub">No gym · Nervous system recovery · This day makes Thursday's session possible</div>
+    <div class="exercise-list">
+      <div class="exercise-item"><div><div class="ex-name">Easy outdoor walk</div><div class="ex-note">30 min · Optic flow reduces amygdala activation</div></div><div class="ex-sets" style="color:var(--teal)">optional</div><div class="ex-reps">30 min</div></div>
+      <div class="exercise-item"><div><div class="ex-name">NSDR / Yoga Nidra</div><div class="ex-note">20 min · Restores dopamine baseline mid-week</div></div><div class="ex-sets" style="color:var(--purple)">recovery</div><div class="ex-reps">20 min</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Light stretching / foam roll</div><div class="ex-note">Hip flexors, chest, hamstrings — areas hit Mon/Tue</div></div><div class="ex-sets" style="color:var(--text2)">optional</div><div class="ex-reps">10–15 min</div></div>
+    </div>
+  </div>
+
+  <div id="wd-thu" class="workout-detail">
+    <div class="wd-title">SHOULDERS + ARMS — THURSDAY</div>
+    <div class="wd-sub">10 min shoulder mobility warm-up · Unilateral work for L/R balance · Right arm slightly weaker (3.63 kg vs 3.69 kg)</div>
+    <div class="exercise-list">
+      <div class="exercise-item"><div><div class="ex-name">Shoulder mobility warm-up</div><div class="ex-note">Band pull-aparts, Y-W-T raises, rotator cuff work</div></div><div class="ex-sets" style="color:var(--text2)">warm-up</div><div class="ex-reps">10 min</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Overhead Press (DB or BB)</div><div class="ex-note">Full lockout · Core braced throughout</div></div><div class="ex-sets">3–4 sets</div><div class="ex-reps">4–8 / 8–12</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Lateral Raises</div><div class="ex-note">Slight forward lean · Medial delt emphasis</div></div><div class="ex-sets">3 sets</div><div class="ex-reps">12–20</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Single-Arm Cable Curl</div><div class="ex-note">Start with RIGHT arm — weaker side. Match reps exactly.</div></div><div class="ex-sets">3 sets</div><div class="ex-reps">10–15 each</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Overhead Tricep Extension</div><div class="ex-note">Long head emphasis — stretched position</div></div><div class="ex-sets">3 sets</div><div class="ex-reps">10–15</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Hammer Curls</div><div class="ex-note">Brachialis + brachioradialis · Neutral grip</div></div><div class="ex-sets">2–3 sets</div><div class="ex-reps">10–12</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Neck Training — Head Raises</div><div class="ex-note">Lie face down with light plate on back of head</div></div><div class="ex-sets">2 sets</div><div class="ex-reps">10–15</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Down-regulation breathing</div><div class="ex-note">3 min slow exhales to downregulate before leaving</div></div><div class="ex-sets" style="color:var(--text2)">finish</div><div class="ex-reps">3 min</div></div>
+    </div>
+  </div>
+
+  <div id="wd-fri" class="workout-detail">
+    <div class="wd-title">HIIT SPRINTS — FRIDAY</div>
+    <div class="wd-sub">25 min total · 8 rounds · Maximizes post-exercise fat oxidation · No gym equipment needed</div>
+    <div class="exercise-list">
+      <div class="exercise-item"><div><div class="ex-name">Dynamic warm-up</div><div class="ex-note">Leg swings, high knees, butt kicks, hip circles</div></div><div class="ex-sets" style="color:var(--text2)">warm-up</div><div class="ex-reps">5 min</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Sprint intervals</div><div class="ex-note">20 sec absolute maximum effort → 40 sec walking recovery. Repeat 8 rounds.</div></div><div class="ex-sets" style="color:var(--red)">8 rounds</div><div class="ex-reps">20/40 sec</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Cool-down walk</div><div class="ex-note">Easy walking until heart rate drops below 110 bpm</div></div><div class="ex-sets" style="color:var(--text2)">cool-down</div><div class="ex-reps">5 min</div></div>
+    </div>
+  </div>
+
+  <div id="wd-sat" class="workout-detail">
+    <div class="wd-title">FULL REST — SATURDAY</div>
+    <div class="wd-sub">This is when muscle actually grows · No training · Meal prep day</div>
+    <div class="exercise-list">
+      <div class="exercise-item"><div><div class="ex-name">20 min easy outdoor walk</div><div class="ex-note">Cortisol clearance · No headphones · Pure optic flow</div></div><div class="ex-sets" style="color:var(--teal)">recovery</div><div class="ex-reps">20 min</div></div>
+      <div class="exercise-item"><div><div class="ex-name">Optional sauna</div><div class="ex-note">If gym has sauna: 15–20 min at 175–200°F · Boosts GH and recovery</div></div><div class="ex-sets" style="color:var(--amber)">optional</div><div class="ex-reps">15–20 min</div></div>
+      <div class="exercise-item"><div><div class="ex-name">MEAL PREP</div><div class="ex-note">1 kg protein + 5 cups rice + roasted veg. Most important 60 min of the week for your gains.</div></div><div class="ex-sets" style="color:var(--accent)">priority</div><div class="ex-reps">60 min</div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- NUTRITION -->
+<div id="nutrition" class="page full-section">
+<section>
+  <div class="section-header">
+    <div class="section-eyebrow">Exact to 170 lbs · 144 lbs LBM</div>
+    <div class="section-title">NUTRITION</div>
+    <div class="section-sub">Targets calculated from your InBody TEE of 2,744 kcal</div>
+  </div>
+  <div class="macro-bar-wrap">
+    <div class="macro-bar-labels">
+      <span style="color:var(--accent)">Protein 155g = 620 kcal (21%)</span>
+      <span style="color:var(--blue)">Carbs 325g = 1300 kcal (44%)</span>
+      <span style="color:var(--amber)">Fat 90g = 810 kcal (27%)</span>
+      <span style="color:var(--text3)">+ 170 kcal buffer</span>
+    </div>
+    <div class="macro-bar">
+      <div class="mb-protein" style="width:21%"></div>
+      <div class="mb-carbs" style="width:44%"></div>
+      <div class="mb-fat" style="width:27%"></div>
+      <div style="width:8%;background:var(--bg3)"></div>
+    </div>
+  </div>
+  <div class="nutrition-grid" style="margin-top:1.5rem">
+    <div class="nutri-card">
+      <div class="nutri-title">TRAINING DAYS</div>
+      <div class="nutri-row"><span class="nutri-key">Total calories</span><span class="nutri-val" style="color:var(--accent)">2,900–3,000 kcal</span></div>
+      <div class="nutri-row"><span class="nutri-key">Protein</span><span class="nutri-val" style="color:var(--accent)">155–170g</span></div>
+      <div class="nutri-row"><span class="nutri-key">Carbohydrates</span><span class="nutri-val" style="color:var(--blue)">300–350g</span></div>
+      <div class="nutri-row"><span class="nutri-key">Fat</span><span class="nutri-val" style="color:var(--amber)">80–100g</span></div>
+      <div class="nutri-row"><span class="nutri-key">Breakfast protein</span><span class="nutri-val">50–55g</span></div>
+      <div class="nutri-row"><span class="nutri-key">Lunch protein</span><span class="nutri-val">55–60g</span></div>
+      <div class="nutri-row"><span class="nutri-key">Post-workout shake</span><span class="nutri-val">40g whey</span></div>
+      <div class="nutri-row"><span class="nutri-key">Dinner protein</span><span class="nutri-val">45–55g</span></div>
+    </div>
+    <div class="nutri-card">
+      <div class="nutri-title">REST DAYS</div>
+      <div class="nutri-row"><span class="nutri-key">Total calories</span><span class="nutri-val" style="color:var(--amber)">2,400–2,500 kcal</span></div>
+      <div class="nutri-row"><span class="nutri-key">Protein</span><span class="nutri-val" style="color:var(--accent)">155–170g (same)</span></div>
+      <div class="nutri-row"><span class="nutri-key">Carbohydrates</span><span class="nutri-val" style="color:var(--blue)">200–240g (reduced)</span></div>
+      <div class="nutri-row"><span class="nutri-key">Fat</span><span class="nutri-val" style="color:var(--amber)">80–90g (same)</span></div>
+      <div class="nutri-row"><span class="nutri-key">Breakfast protein</span><span class="nutri-val">50–55g (same)</span></div>
+      <div class="nutri-row"><span class="nutri-key">Lunch protein</span><span class="nutri-val">55–60g (same)</span></div>
+      <div class="nutri-row"><span class="nutri-key">No post-workout shake</span><span class="nutri-val" style="color:var(--text3)">rest day</span></div>
+      <div class="nutri-row"><span class="nutri-key">Dinner</span><span class="nutri-val">smaller rice portion</span></div>
+    </div>
+    <div class="nutri-card">
+      <div class="nutri-title">MEAL 1 — LUNCH (~12pm)</div>
+      <div class="nutri-row"><span class="nutri-key">Protein source</span><span class="nutri-val">150–200g chicken/beef</span></div>
+      <div class="nutri-row"><span class="nutri-key">Carbs</span><span class="nutri-val">100g dry rice or sweet potato</span></div>
+      <div class="nutri-row"><span class="nutri-key">Vegetables</span><span class="nutri-val">large portion, any</span></div>
+      <div class="nutri-row"><span class="nutri-key">Fat</span><span class="nutri-val">olive oil drizzle</span></div>
+      <div class="nutri-row"><span class="nutri-key">Protein total</span><span class="nutri-val" style="color:var(--accent)">55–60g</span></div>
+      <div class="nutri-row"><span class="nutri-key">Prep timing</span><span class="nutri-val">Saturday batch cook</span></div>
+    </div>
+    <div class="nutri-card">
+      <div class="nutri-title">MEAL 2 — DINNER (~7:30pm)</div>
+      <div class="nutri-row"><span class="nutri-key">Protein source</span><span class="nutri-val">150g chicken or fish</span></div>
+      <div class="nutri-row"><span class="nutri-key">Carbs — sleep focus</span><span class="nutri-val" style="color:var(--blue)">200–250g cooked rice/pasta</span></div>
+      <div class="nutri-row"><span class="nutri-key">Why carbs at night</span><span class="nutri-val">serotonin → melatonin → sleep</span></div>
+      <div class="nutri-row"><span class="nutri-key">Limit red meat here</span><span class="nutri-val">slower digestion disrupts sleep</span></div>
+      <div class="nutri-row"><span class="nutri-key">Take with dinner</span><span class="nutri-val">Ashwagandha + Omega-3 x2</span></div>
+      <div class="nutri-row"><span class="nutri-key">Protein total</span><span class="nutri-val" style="color:var(--accent)">45–55g</span></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- SUPPLEMENTS -->
+<div id="supps" class="page full-section">
+<section>
+  <div class="section-header">
+    <div class="section-eyebrow">Your Exact Stack · Audited</div>
+    <div class="section-title">SUPPLEMENTS</div>
+    <div class="section-sub">6 current supplements analyzed · Timing optimized · Gaps identified</div>
+  </div>
+  <div class="supps-grid">
+    <div class="supp-card" style="border-color:rgba(0,255,135,0.3)">
+      <div class="supp-icon" style="background:var(--accent-dim);color:var(--accent)">Mg</div>
+      <div class="supp-name">Magnesium L-Threonate</div>
+      <div class="supp-brand">SPORTS RESEARCH · 2000mg</div>
+      <div class="supp-dose" style="color:var(--accent)">2,000mg</div>
+      <div class="supp-timing">30–60 min before bed ONLY · Every night</div>
+      <div><span class="supp-verdict" style="background:var(--accent-dim);color:var(--accent)">Perfect match — exact Huberman brand + dose</span></div>
+    </div>
+    <div class="supp-card" style="border-color:rgba(74,158,255,0.3)">
+      <div class="supp-icon" style="background:var(--blue-dim);color:var(--blue)">D3</div>
+      <div class="supp-name">Vitamin D3 + K2</div>
+      <div class="supp-brand">SPORTS RESEARCH · 5000 IU</div>
+      <div class="supp-dose" style="color:var(--blue)">5,000 IU</div>
+      <div class="supp-timing">Morning with fat-containing breakfast ONLY</div>
+      <div><span class="supp-verdict" style="background:var(--blue-dim);color:var(--blue)">Perfect — exact brand Huberman recommends</span></div>
+    </div>
+    <div class="supp-card" style="border-color:rgba(255,112,67,0.3)">
+      <div class="supp-icon" style="background:var(--coral-dim);color:var(--coral)">Co</div>
+      <div class="supp-name">Collagen + Biotin</div>
+      <div class="supp-brand">YOUTHEORY · 6000mg + 3000mcg biotin</div>
+      <div class="supp-dose" style="color:var(--coral)">6 tabs</div>
+      <div class="supp-timing">60 min pre-workout on empty stomach + vit C</div>
+      <div><span class="supp-verdict" style="background:var(--coral-dim);color:var(--coral)">Excellent — Shaw protocol for tendon synthesis</span></div>
+    </div>
+    <div class="supp-card" style="border-color:rgba(255,179,64,0.4)">
+      <div class="supp-icon" style="background:var(--red-dim);color:var(--red)">Ω3</div>
+      <div class="supp-name">Omega-3 Salmon Oil</div>
+      <div class="supp-brand">PURE ALASKA · 1000mg (90mg EPA per softgel)</div>
+      <div class="supp-dose" style="color:var(--red)">4 softgels</div>
+      <div class="supp-timing">2 with Meal 1 + 2 with Meal 2 · Split doses</div>
+      <div><span class="supp-verdict" style="background:var(--red-dim);color:var(--red)">UNDERDOSED — increase to 4/day immediately</span></div>
+    </div>
+    <div class="supp-card" style="border-color:rgba(179,107,255,0.3)">
+      <div class="supp-icon" style="background:var(--purple-dim);color:var(--purple)">Aw</div>
+      <div class="supp-name">Ashwagandha</div>
+      <div class="supp-brand">YOUTHEORY · 1000mg</div>
+      <div class="supp-dose" style="color:var(--purple)">1,000mg</div>
+      <div class="supp-timing">With DINNER only — never morning. Cycle 10wk on / 4wk off</div>
+      <div><span class="supp-verdict" style="background:var(--purple-dim);color:var(--purple)">Move to evening if currently taking AM</span></div>
+    </div>
+    <div class="supp-card" style="border-color:rgba(255,255,255,0.12)">
+      <div class="supp-icon" style="background:rgba(255,255,255,0.05);color:var(--text2)">FF</div>
+      <div class="supp-name">Focus Factor</div>
+      <div class="supp-brand">ORIGINAL · Bacopa · PS · DMAE · B-vitamins</div>
+      <div class="supp-dose" style="color:var(--text2)">4 tabs</div>
+      <div class="supp-timing">2 with breakfast + 2 with dinner · With food</div>
+      <div><span class="supp-verdict" style="background:rgba(255,255,255,0.05);color:var(--text2)">Useful multivitamin base with mild nootropics</span></div>
+    </div>
+  </div>
+
+  <div style="margin-top:2rem;background:var(--bg2);border:1px solid rgba(0,255,135,0.2);border-radius:12px;padding:1.5rem">
+    <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--accent);margin-bottom:1rem">ADD THIS WEEK</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div style="background:var(--bg3);border-radius:10px;padding:1rem;border:1px solid rgba(0,255,135,0.3)">
+        <div style="font-size:13px;font-weight:500;color:var(--accent);margin-bottom:4px">Creatine Monohydrate — MISSING</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.6">5g/day · Take with morning water or post-workout shake · Most researched supplement in existence · Boosts strength AND memory. ~$20 for 3 months.</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:10px;padding:1rem;border:1px solid rgba(255,107,157,0.3)">
+        <div style="font-size:13px;font-weight:500;color:var(--pink);margin-bottom:4px">Apigenin 50mg — MISSING</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.6">Chamomile extract · Take with Mag L-Threonate before bed · Completes Huberman's core sleep stack. GABA receptor — no grogginess.</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- TOOLS -->
+<div id="tools" class="page full-section">
+<section>
+  <div class="section-header">
+    <div class="section-eyebrow">Utilities</div>
+    <div class="section-title">TOOLS</div>
+    <div class="section-sub">Rest timer, sleep calculator, and session tracker</div>
+  </div>
+
+  <div class="timer-section">
+    <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--text3);text-transform:uppercase;text-align:center;margin-bottom:0.5rem">REST TIMER</div>
+    <div class="timer-display" id="timer-display">02:00</div>
+    <div class="timer-label" id="timer-label">Ready — select a preset</div>
+    <div class="timer-btns">
+      <button class="timer-btn" id="btn-start" onclick="startTimer()">Start</button>
+      <button class="timer-btn" id="btn-pause" onclick="pauseTimer()">Pause</button>
+      <button class="timer-btn" onclick="resetTimer()">Reset</button>
+    </div>
+    <div class="timer-presets">
+      <button class="preset-btn" onclick="setPreset(90)">90s — Month B</button>
+      <button class="preset-btn" onclick="setPreset(120)">2:00</button>
+      <button class="preset-btn" onclick="setPreset(180)">3:00 — Month A</button>
+      <button class="preset-btn" onclick="setPreset(240)">4:00 — Heavy</button>
+      <button class="preset-btn" onclick="setPreset(300)">5:00 — Legs</button>
+      <button class="preset-btn" onclick="setPreset(180)">3 min breathing</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:1.5rem">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;margin-bottom:1rem">SLEEP CALCULATOR</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:1rem">Enter your wake time to get your ideal bedtime for full 8 hrs sleep cycles</div>
+      <div style="margin-bottom:12px">
+        <label style="font-size:11px;color:var(--text2);display:block;margin-bottom:6px;font-family:'DM Mono',monospace">WAKE UP TIME</label>
+        <input type="time" id="wake-input" value="06:15" style="background:var(--bg3);border:1px solid var(--border2);border-radius:6px;color:var(--text);padding:8px 12px;font-family:'DM Mono',monospace;font-size:14px;width:100%">
+      </div>
+      <button class="btn-primary" onclick="calcSleep()" style="width:100%;margin-bottom:12px">Calculate</button>
+      <div id="sleep-result" style="font-size:13px;color:var(--text2);line-height:1.8"></div>
+    </div>
+
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:1.5rem">
+      <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;margin-bottom:1rem">PROTEIN TRACKER</div>
+      <div style="font-size:13px;color:var(--text2);margin-bottom:1rem">Log protein intake across your meals today. Target: 155–170g</div>
+      <div style="display:flex;flex-direction:column;gap:8px" id="protein-inputs">
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:11px;color:var(--text2);width:80px;font-family:'DM Mono',monospace">BREAKFAST</span>
+          <input type="number" id="p1" placeholder="0g" min="0" max="200" oninput="updateProtein()" style="flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px;font-family:'DM Mono',monospace;font-size:13px">
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:11px;color:var(--text2);width:80px;font-family:'DM Mono',monospace">LUNCH</span>
+          <input type="number" id="p2" placeholder="0g" min="0" max="200" oninput="updateProtein()" style="flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px;font-family:'DM Mono',monospace;font-size:13px">
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:11px;color:var(--text2);width:80px;font-family:'DM Mono',monospace">POST-GYM</span>
+          <input type="number" id="p3" placeholder="0g" min="0" max="200" oninput="updateProtein()" style="flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px;font-family:'DM Mono',monospace;font-size:13px">
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:11px;color:var(--text2);width:80px;font-family:'DM Mono',monospace">DINNER</span>
+          <input type="number" id="p4" placeholder="0g" min="0" max="200" oninput="updateProtein()" style="flex:1;background:var(--bg3);border:1px solid var(--border);border-radius:6px;color:var(--text);padding:8px;font-family:'DM Mono',monospace;font-size:13px">
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text2);margin-bottom:6px;font-family:'DM Mono',monospace">
+          <span>Total today</span>
+          <span id="protein-total" style="color:var(--accent)">0g / 155g</span>
+        </div>
+        <div style="height:8px;background:var(--bg3);border-radius:4px;overflow:hidden">
+          <div id="protein-bar" style="height:8px;background:var(--accent);border-radius:4px;width:0%;transition:width 0.3s"></div>
+        </div>
+        <div id="protein-msg" style="font-size:11px;color:var(--text3);margin-top:6px;font-family:'DM Mono',monospace"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- GAPS & FIXES -->
+<div id="gaps" class="page full-section">
+<section>
+  <div class="section-header">
+    <div class="section-eyebrow">Priority Action List</div>
+    <div class="section-title">FIX LIST</div>
+    <div class="section-sub">Ranked by impact on your goals. Start from #1.</div>
+  </div>
+  <div class="goals-grid" style="margin-bottom:2rem">
+    <div class="goal-card">
+      <div class="goal-label">Body weight target</div>
+      <div class="goal-current">170 <span class="goal-unit">lbs</span></div>
+      <div class="goal-arrow">↓</div>
+      <div class="goal-target">174–176 <span class="goal-unit">lbs</span></div>
+      <div class="goal-timeline">+4–6 lbs lean · 90 days</div>
+      <div class="goal-progress-bar"><div class="goal-progress-fill" style="width:65%"></div></div>
+    </div>
+    <div class="goal-card">
+      <div class="goal-label">Skeletal muscle target</div>
+      <div class="goal-current">36.5 <span class="goal-unit">kg</span></div>
+      <div class="goal-arrow">↑</div>
+      <div class="goal-target">38–39 <span class="goal-unit">kg</span></div>
+      <div class="goal-timeline">+1.5–2.5 kg · 90 days</div>
+      <div class="goal-progress-bar"><div class="goal-progress-fill" style="width:72%"></div></div>
+    </div>
+    <div class="goal-card">
+      <div class="goal-label">Body fat target</div>
+      <div class="goal-current">14.9 <span class="goal-unit">%</span></div>
+      <div class="goal-arrow">↓</div>
+      <div class="goal-target">13–14 <span class="goal-unit">%</span></div>
+      <div class="goal-timeline">recomp · hold surplus</div>
+      <div class="goal-progress-bar"><div class="goal-progress-fill" style="width:58%"></div></div>
+    </div>
+    <div class="goal-card">
+      <div class="goal-label">Sleep target</div>
+      <div class="goal-current">7 <span class="goal-unit">hrs</span></div>
+      <div class="goal-arrow">↑</div>
+      <div class="goal-target">8 <span class="goal-unit">hrs</span></div>
+      <div class="goal-timeline">10:15pm bedtime target</div>
+      <div class="goal-progress-bar"><div class="goal-progress-fill" style="width:87%;background:var(--amber)"></div></div>
+    </div>
+    <div class="goal-card">
+      <div class="goal-label">Omega-3 EPA daily</div>
+      <div class="goal-current">90 <span class="goal-unit">mg</span></div>
+      <div class="goal-arrow">↑</div>
+      <div class="goal-target">2,000 <span class="goal-unit">mg</span></div>
+      <div class="goal-timeline">4 softgels now · upgrade bottle</div>
+      <div class="goal-progress-bar"><div class="goal-progress-fill" style="width:4%;background:var(--red)"></div></div>
+    </div>
+    <div class="goal-card">
+      <div class="goal-label">Protein daily average</div>
+      <div class="goal-current">145 <span class="goal-unit">g</span></div>
+      <div class="goal-arrow">↑</div>
+      <div class="goal-target">155–170 <span class="goal-unit">g</span></div>
+      <div class="goal-timeline">meal prep closes the gap</div>
+      <div class="goal-progress-bar"><div class="goal-progress-fill" style="width:85%"></div></div>
+    </div>
+  </div>
+
+  <div class="gaps-list">
+    <div class="gap-item">
+      <div class="gap-num gn-red">1</div>
+      <div>
+        <div class="gap-title">Omega-3 critically underdosed — 90mg EPA vs 2,000mg target</div>
+        <div class="gap-body">Your 1 softgel = 90mg EPA. Target is 2,000mg EPA/day. You are getting 4.5% of the recommended dose. At 170 lbs with high stress and 6-day training, omega-3 EPA is your most urgent nutrition gap. Fix: 4 softgels/day split across Meal 1 and Meal 2. Upgrade to Pure Alaska Clinical Strength when this bottle finishes (356mg EPA per mini-softgel).</div>
+        <span class="gap-fix" style="background:var(--red-dim);color:var(--red)">Do today: take 2 softgels with lunch + 2 with dinner</span>
+      </div>
+      <div class="gap-priority" style="background:var(--red-dim);color:var(--red)">CRITICAL</div>
+    </div>
+    <div class="gap-item">
+      <div class="gap-num gn-red">2</div>
+      <div>
+        <div class="gap-title">No creatine — single highest ROI supplement you're missing</div>
+        <div class="gap-body">Creatine monohydrate 5g/day is the most researched supplement in sports science. Increases strength, power output, muscle recovery, and working memory — directly relevant to your MATH 3A coursework. Nothing in your current stack replaces it. Any reputable brand: Thorne, Momentous, or bulk generic. ~$20 for 3 months.</div>
+        <span class="gap-fix" style="background:var(--red-dim);color:var(--red)">Buy this week: 5g/day with morning water or post-workout shake</span>
+      </div>
+      <div class="gap-priority" style="background:var(--red-dim);color:var(--red)">CRITICAL</div>
+    </div>
+    <div class="gap-item">
+      <div class="gap-num gn-amber">3</div>
+      <div>
+        <div class="gap-title">Sleep at 7 hrs — age 18 target is 8 hrs full</div>
+        <div class="gap-body">AASM guideline for 18-year-olds: 8–10 hrs. At 7 hrs you are undersleeping for your training volume. Growth hormone and testosterone are released almost entirely during sleep — every hour under target directly costs you muscle gains. Fix is simple: set 10:15pm as your hard bedtime alarm. Your Magnesium L-Threonate is already helping — you just need the earlier anchor.</div>
+        <span class="gap-fix" style="background:var(--amber-dim);color:var(--amber)">Tonight: set 10:15pm recurring alarm labeled "START SLEEP"</span>
+      </div>
+      <div class="gap-priority" style="background:var(--amber-dim);color:var(--amber)">HIGH</div>
+    </div>
+    <div class="gap-item">
+      <div class="gap-num gn-amber">4</div>
+      <div>
+        <div class="gap-title">Ashwagandha timing — likely taking in morning (suppresses AM cortisol)</div>
+        <div class="gap-body">Ashwagandha's primary mechanism is cortisol reduction. Morning cortisol is your natural alertness, motivation, and focus driver. Taking it in the AM blunts your best cognitive window of the day. Move it to dinner. Also cycle it: 10 weeks on, 4 weeks off. You are 18 — your cortisol pattern is critical for testosterone production. Do not suppress it in the morning.</div>
+        <span class="gap-fix" style="background:var(--amber-dim);color:var(--amber)">Move to dinner starting today — never take in the morning</span>
+      </div>
+      <div class="gap-priority" style="background:var(--amber-dim);color:var(--amber)">HIGH</div>
+    </div>
+    <div class="gap-item">
+      <div class="gap-num gn-blue">5</div>
+      <div>
+        <div class="gap-title">Missing Apigenin — your sleep stack is incomplete</div>
+        <div class="gap-body">You have the Magnesium L-Threonate (best choice). Huberman's core sleep trio is Mag + Apigenin + L-Theanine. Apigenin (50mg chamomile extract) binds GABA receptors — calm without morning grogginess. Non-hormonal, safe for your age. Taken 30–60 min before bed with your Mag. Cheap to add: Swanson brand is ~$8 per bottle.</div>
+        <span class="gap-fix" style="background:var(--blue-dim);color:var(--blue)">Add Apigenin 50mg before bed alongside your Magnesium</span>
+      </div>
+      <div class="gap-priority" style="background:var(--blue-dim);color:var(--blue)">MEDIUM</div>
+    </div>
+    <div class="gap-item">
+      <div class="gap-num gn-green">6</div>
+      <div>
+        <div class="gap-title">Add Sunday Zone 2 + Friday HIIT to reach 6-day Huberman protocol</div>
+        <div class="gap-body">Currently training 4 days. Your InBody data shows your body handles high training volume excellently (body fat dropped from 15.5 → 11.5 kg in one month). Zone 2 cardio directly targets your torso fat (7.1 kg flagged high). Add Sunday Zone 2 first (60 min easy jog). Add Friday HIIT 2 weeks later. These use different energy systems than lifting — recovery-compatible.</div>
+        <span class="gap-fix" style="background:var(--accent-dim);color:var(--accent)">This Sunday: 60 min jog/bike at 120–140 bpm conversational pace</span>
+      </div>
+      <div class="gap-priority" style="background:var(--accent-dim);color:var(--accent)">UPGRADE</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer>
+  Built for <span>Feb 18, 2007</span> · 170 lbs · Huberman Protocol · Last scan <span>Mar 16, 2026</span> · Next scan target <span>Jun 2026</span>
+</footer>
+
+<script>
+// NAV CLOCK
+function updateClock(){
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  document.getElementById('nav-clock').textContent = h+':'+m+':'+s;
+  document.getElementById('now-time').textContent = h+':'+m;
+  updateCurrentActivity(now);
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// CURRENT ACTIVITY
+const schedule = [
+  {start:0,end:375,activity:'SLEEP — make sure room is cool & dark',next:'Wake up at 6:15am'},
+  {start:375,end:380,activity:'WAKE UP — drink 2 glasses of water now',next:'Go outside for sunlight in 5 min'},
+  {start:380,end:390,activity:'SUNLIGHT — go outside, no sunglasses',next:'Cold shower in 10 min'},
+  {start:390,end:400,activity:'COLD SHOWER — 90 seconds minimum',next:'Breakfast at 6:45am'},
+  {start:400,end:420,activity:'BREAKFAST — hit 50–55g protein',next:'Deep study block starting 7am'},
+  {start:420,end:465,activity:'DEEP STUDY BLOCK — hardest subject first',next:'First caffeine at 7:45am'},
+  {start:465,end:510,activity:'FIRST CAFFEINE — black coffee, 100–150mg',next:'Commute / prep for college'},
+  {start:510,end:540,activity:'COMMUTE — use it for audio study',next:'Classes begin 9am'},
+  {start:540,end:720,activity:'COLLEGE CLASSES — front row, handwrite notes',next:'Lunch at 12pm'},
+  {start:720,end:780,activity:'MEAL 1 — 55–60g protein, prepped from home',next:'Afternoon class at 1pm'},
+  {start:780,end:930,activity:'AFTERNOON CLASSES — no caffeine after 12pm',next:'Class ends ~3:30pm'},
+  {start:930,end:960,activity:'NSDR RESET — 10–15 min Yoga Nidra',next:'Collagen protocol at 5pm'},
+  {start:960,end:1020,activity:'COLLAGEN PROTOCOL — 6 tabs, 60 min pre-gym',next:'Gym at 6pm'},
+  {start:1020,end:1080,activity:'PRE-WORKOUT — Alpha-GPC (heavy days only)',next:'Gym session starts'},
+  {start:1080,end:1140,activity:'GYM — 60 min session, phone away',next:'Post-workout shake on drive home'},
+  {start:1140,end:1170,activity:'POST-WORKOUT SHAKE — 40g whey + creatine',next:'Dinner at 7:30pm'},
+  {start:1170,end:1230,activity:'MEAL 2 — carb-forward dinner + ashwagandha',next:'Study block at 8:30pm'},
+  {start:1230,end:1290,activity:'LIGHT STUDY BLOCK — review only, no new hard content',next:'Wind-down at 9:30pm'},
+  {start:1290,end:1305,activity:'WIND-DOWN — dim all lights, warm tones only',next:'Sleep stack at 9:45pm'},
+  {start:1305,end:1365,activity:'SLEEP STACK — Mag L-Threonate + Apigenin now',next:'Lights out at 10:45pm'},
+  {start:1365,end:1440,activity:'WIND DOWN — read a book, no screens',next:'Sleep target 10:45pm'}
+];
+function updateCurrentActivity(now){
+  const mins = now.getHours()*60 + now.getMinutes();
+  let found = schedule.find(s => mins >= s.start && mins < s.end);
+  if(!found) found = schedule[0];
+  document.getElementById('now-activity').textContent = found.activity;
+  document.getElementById('now-next').textContent = 'Next: ' + found.next;
+}
+
+// PAGE NAVIGATION
+function showSection(id){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById(id);
+  if(el){ el.classList.add('active'); window.scrollTo(0,0); }
+}
+// Show home by default, clicking nav links
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    const href = this.getAttribute('href').replace('#','');
+    showSection(href);
+  });
+});
+
+// TIMELINE SWITCHER
+function showTimeline(id){
+  document.querySelectorAll('.timeline').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tl-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// WORKOUT DETAIL
+function showWorkout(day){
+  document.querySelectorAll('.workout-detail').forEach(d => d.classList.remove('active'));
+  document.getElementById('wd-'+day).classList.add('active');
+}
+
+// CHECKLIST
+function toggleCheck(el){
+  el.classList.toggle('done');
+  updateCheckProgress();
+}
+function updateCheckProgress(){
+  const items = document.querySelectorAll('.check-item');
+  const done = document.querySelectorAll('.check-item.done').length;
+  document.getElementById('check-progress').textContent = done + ' / ' + items.length;
+  const pct = Math.round((done/items.length)*100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+}
+
+// TIMER
+let timerInterval = null;
+let timerSeconds = 120;
+let timerRunning = false;
+let timerOriginal = 120;
+
+function setPreset(secs){
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = secs;
+  timerOriginal = secs;
+  document.getElementById('btn-start').textContent = 'Start';
+  updateTimerDisplay();
+  document.getElementById('timer-label').textContent = 'Ready — press start';
+}
+function startTimer(){
+  if(timerRunning) return;
+  timerRunning = true;
+  document.getElementById('btn-start').textContent = 'Running...';
+  document.getElementById('btn-start').classList.add('active-timer');
+  timerInterval = setInterval(function(){
+    timerSeconds--;
+    updateTimerDisplay();
+    if(timerSeconds <= 0){
+      clearInterval(timerInterval);
+      timerRunning = false;
+      document.getElementById('timer-display').textContent = 'GO!';
+      document.getElementById('timer-label').textContent = 'Rest complete — start next set!';
+      document.getElementById('btn-start').textContent = 'Start';
+      document.getElementById('btn-start').classList.remove('active-timer');
+      timerSeconds = timerOriginal;
+    } else if(timerSeconds <= 10){
+      document.getElementById('timer-label').textContent = 'Almost done — ' + timerSeconds + 's';
+    }
+  }, 1000);
+}
+function pauseTimer(){
+  clearInterval(timerInterval);
+  timerRunning = false;
+  document.getElementById('btn-start').textContent = 'Resume';
+  document.getElementById('btn-start').classList.remove('active-timer');
+}
+function resetTimer(){
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = timerOriginal;
+  document.getElementById('btn-start').textContent = 'Start';
+  document.getElementById('btn-start').classList.remove('active-timer');
+  document.getElementById('timer-label').textContent = 'Ready — press start';
+  updateTimerDisplay();
+}
+function updateTimerDisplay(){
+  const m = Math.floor(timerSeconds/60);
+  const s = timerSeconds % 60;
+  document.getElementById('timer-display').textContent = String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+
+// SLEEP CALCULATOR
+function calcSleep(){
+  const input = document.getElementById('wake-input').value;
+  if(!input) return;
+  const [h,m] = input.split(':').map(Number);
+  const wakeMin = h*60 + m;
+  const results = [];
+  for(let cycles = 5; cycles >= 3; cycles--){
+    const sleepMin = wakeMin - cycles*90 - 15;
+    let bedMin = ((sleepMin % 1440) + 1440) % 1440;
+    const bh = Math.floor(bedMin/60);
+    const bm = bedMin % 60;
+    const label = bh >= 22 || bh < 6 ? '✓' : '';
+    results.push(`${label} ${String(bh).padStart(2,'0')}:${String(bm).padStart(2,'0')} — ${cycles} cycles (${Math.round(cycles*1.5)} hrs)`);
+  }
+  document.getElementById('sleep-result').innerHTML = '<div style="font-family:DM Mono,monospace;font-size:12px;line-height:2;color:var(--text2)"><div style="color:var(--accent);margin-bottom:4px">Bedtimes for wake at ' + input + ':</div>' + results.join('<br>') + '<br><span style="color:var(--accent)">★ Target: 10:15pm for 8 hrs</span></div>';
+}
+calcSleep();
+
+// PROTEIN TRACKER
+function updateProtein(){
+  const vals = ['p1','p2','p3','p4'].map(id => parseInt(document.getElementById(id).value)||0);
+  const total = vals.reduce((a,b)=>a+b,0);
+  const target = 155;
+  const pct = Math.min(100, Math.round((total/target)*100));
+  document.getElementById('protein-total').textContent = total + 'g / ' + target + 'g';
+  document.getElementById('protein-bar').style.width = pct + '%';
+  if(pct >= 100) {
+    document.getElementById('protein-bar').style.background = 'var(--accent)';
+    document.getElementById('protein-msg').textContent = '✓ TARGET HIT — ' + total + 'g';
+    document.getElementById('protein-msg').style.color = 'var(--accent)';
+  } else {
+    document.getElementById('protein-bar').style.background = 'var(--blue)';
+    document.getElementById('protein-msg').textContent = (target - total) + 'g remaining to hit target';
+    document.getElementById('protein-msg').style.color = 'var(--text3)';
+  }
+}
+</script>
+</body>
+</html>
